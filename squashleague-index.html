@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squash League - Digitizing your Squash Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            800: '#854d0e',
+                            900: '#713f12',
+                            950: '#422006'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.6s ease-out',
+                        'scale-in': 'scaleIn 0.4s ease-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 20px rgba(234, 179, 8, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(234, 179, 8, 0.6)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        }
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .neumorphism {
+            background: #f0f0f3;
+            box-shadow: 20px 20px 60px #bebebe, -20px -20px 60px #ffffff;
+        }
+        
+        .dark-neumorphism {
+            background: #2a2a2a;
+            box-shadow: 20px 20px 60px #1a1a1a, -20px -20px 60px #3a3a3a;
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .parallax {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+        
+        @media (prefers-reduced-motion: no-preference) {
+            .animate-on-scroll {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: all 0.6s ease-out;
+            }
+            
+            .animate-on-scroll.animated {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-shapes::before,
+        .floating-shapes::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(234, 179, 8, 0.1), rgba(234, 179, 8, 0.05));
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .floating-shapes::before {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-shapes::after {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 bg-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full glass z-50 animate-slide-up">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110 overflow-hidden">
+                        <img src="icon-512x512.png" alt="Squash League" class="w-8 h-8 object-contain">
+                    </div>
+                    <span class="font-bold text-2xl bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">Squash League</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-600 hover:text-primary-600 font-medium transition-all duration-300 hover:scale-105 relative group">
+                        Features
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-primary-600 font-medium transition-all duration-300 hover:scale-105 relative group">
+                        Testimonials
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#find-league" class="text-gray-600 hover:text-primary-600 font-medium transition-all duration-300 hover:scale-105 relative group">
+                        Find your SquashLeague!
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#sales" class="text-gray-600 hover:text-primary-600 font-medium transition-all duration-300 hover:scale-105 relative group">
+                        Sales
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary-600 font-medium transition-all duration-300 hover:scale-105 relative group">
+                        Contact Us
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-500 transition-all duration-300 group-hover:w-full"></span>
+                    </a>
+                    <div class="flex items-center space-x-3">
+                        <button class="px-6 py-2 text-gray-600 hover:text-primary-600 font-medium transition-all duration-300 hover:bg-primary-50 rounded-xl">Login</button>
+                        <button class="px-6 py-2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/25 transform hover:-translate-y-1">Register</button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-button" class="md:hidden p-3 rounded-xl hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-bars text-gray-600 text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200 shadow-lg">
+                <div class="px-6 py-4 space-y-4">
+                    <a href="#features" class="block text-gray-600 hover:text-primary-600 font-medium transition-colors py-2">Features</a>
+                    <a href="#testimonials" class="block text-gray-600 hover:text-primary-600 font-medium transition-colors py-2">Testimonials</a>
+                    <a href="#find-league" class="block text-gray-600 hover:text-primary-600 font-medium transition-colors py-2">Find your SquashLeague!</a>
+                    <a href="#sales" class="block text-gray-600 hover:text-primary-600 font-medium transition-colors py-2">Sales</a>
+                    <a href="#contact" class="block text-gray-600 hover:text-primary-600 font-medium transition-colors py-2">Contact Us</a>
+                    <div class="flex flex-col space-y-2 pt-4 border-t border-gray-200">
+                        <button class="text-left text-gray-600 hover:text-primary-600 font-medium transition-colors py-2">Login</button>
+                        <button class="text-left bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-semibold px-4 py-2 transition-all duration-300">Register</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center bg-gradient-to-br from-gray-50 via-white to-primary-50 pt-20 overflow-hidden">
+        <div class="floating-shapes"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-primary-500/10 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-on-scroll">
+                    <div class="space-y-6">
+                        <div class="inline-flex items-center px-6 py-3 glass rounded-full text-sm font-semibold animate-scale-in">
+                            <i class="fas fa-star mr-2 text-primary-500"></i>
+                            <span class="bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">Trusted by 1000+ Players</span>
+                        </div>
+                        <h1 class="text-6xl lg:text-7xl font-black text-gray-900 leading-tight animate-slide-up">
+                            Digitizing your 
+                            <span class="bg-gradient-to-r from-primary-500 via-primary-600 to-primary-700 bg-clip-text text-transparent animate-glow">
+                                Squash Experience
+                            </span>
+                        </h1>
+                        <p class="text-xl text-gray-600 max-w-lg leading-relaxed animate-fade-in">
+                            Join leagues, compete with players, log scores, and manage seasons — all in one powerful platform built for squash enthusiasts.
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-6 animate-scale-in">
+                        <button class="group px-10 py-5 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-2xl font-bold text-lg transition-all duration-300 shadow-2xl hover:shadow-primary-500/25 transform hover:-translate-y-2 relative overflow-hidden">
+                            <span class="relative z-10 flex items-center justify-center">
+                                Start Playing Today
+                                <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform duration-300"></i>
+                            </span>
+                            <div class="absolute inset-0 bg-gradient-to-r from-primary-600 to-primary-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        </button>
+                        <button class="group px-10 py-5 glass hover:bg-white/20 text-gray-900 rounded-2xl font-bold text-lg transition-all duration-300 backdrop-blur-sm border border-white/30 hover:border-primary-300/50">
+                            <i class="fas fa-play mr-3 group-hover:scale-110 transition-transform duration-300"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-8 pt-12 animate-on-scroll">
+                        <div class="text-center group">
+                            <div class="text-4xl font-black text-gray-900 group-hover:text-primary-600 transition-colors duration-300">1000+</div>
+                            <div class="text-sm font-medium text-gray-600 uppercase tracking-wider">Active Players</div>
+                        </div>
+                        <div class="text-center group">
+                            <div class="text-4xl font-black text-gray-900 group-hover:text-primary-600 transition-colors duration-300">50+</div>
+                            <div class="text-sm font-medium text-gray-600 uppercase tracking-wider">Leagues</div>
+                        </div>
+                        <div class="text-center group">
+                            <div class="text-4xl font-black text-gray-900 group-hover:text-primary-600 transition-colors duration-300">100+</div>
+                            <div class="text-sm font-medium text-gray-600 uppercase tracking-wider">Seasons</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative animate-on-scroll">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-600 rounded-3xl transform rotate-3 animate-float"></div>
+                    <div class="relative">
+                        <img src="hero-banner-v2.png" alt="Squash League Dashboard" class="rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-primary-500/20 to-transparent rounded-3xl"></div>
+                    </div>
+                    <!-- Floating elements -->
+                    <div class="absolute -top-6 -right-6 w-24 h-24 bg-primary-500/10 rounded-full animate-float" style="animation-delay: 1s;"></div>
+                    <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-primary-400/10 rounded-full animate-float" style="animation-delay: 2s;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 animate-on-scroll">
+                <div class="inline-flex items-center px-6 py-3 glass rounded-full text-sm font-semibold mb-6">
+                    <i class="fas fa-star mr-2 text-primary-500"></i>
+                    <span class="bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">Platform Features</span>
+                </div>
+                <h2 class="text-5xl lg:text-6xl font-black text-gray-900 mb-6 leading-tight">
+                    Everything you need to 
+                    <span class="bg-gradient-to-r from-primary-500 via-primary-600 to-primary-700 bg-clip-text text-transparent">
+                        manage squash leagues
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+                    Powerful tools designed to streamline your squash league management and enhance player experience.
+                </p>
+                
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1: Join Leagues -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Join Leagues</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Easily discover and join leagues in your area. Connect with players of similar skill levels and start competing.</p>
+                </div>
+
+                <!-- Feature 2: Compete -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.1s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-trophy text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Compete & Play</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Play every new season with structured tournaments and competitions. Track your progress and climb the rankings.</p>
+                </div>
+
+                <!-- Feature 3: Log Scores -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.2s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-chart-line text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Log Scores</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Record match results, track statistics, and monitor your performance over time with detailed analytics.</p>
+                </div>
+
+                <!-- Feature 4: Manage Leagues -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.3s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-cog text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Manage Leagues</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Create and manage leagues with ease. Set rules, schedules, and handle all administrative tasks in one place.</p>
+                </div>
+
+                <!-- Feature 5: Manage Divisions -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.4s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-layer-group text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Manage Divisions</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Organize players into skill-based divisions. Balance competition and ensure fair matchups for everyone.</p>
+                </div>
+
+                <!-- Feature 6: Manage Seasons -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.5s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-calendar-alt text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Manage Seasons</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Create and manage seasonal tournaments. Track progress, set deadlines, and crown champions.</p>
+                </div>
+
+                <!-- Feature 7: Manage Players -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.6s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-users text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Manage Players</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Create, invite and assign players to their leagues and divisions. Accept or reject applicants to a league.</p>
+                </div>
+
+                <!-- Feature 8: Automated Scoring -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.7s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-cogs text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Automated Scoring</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Our system handle the sorting of players based on their points, set and number of games.</p>
+                </div>
+
+                <!-- Feature 9: Play every new Seasons! -->
+                <div class="group animate-on-scroll neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 hover:scale-105" style="animation-delay: 0.8s;">
+                    <div class="relative mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110">
+                            <i class="fas fa-play-circle text-white text-2xl"></i>
+                        </div>
+                        <div class="absolute -top-2 -right-2 w-6 h-6 bg-primary-500 rounded-full animate-pulse"></div>
+                    </div>
+                    <h3 class="text-2xl font-black text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">Play every new Seasons!</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Join new seasonal competitions and tournaments. Fresh challenges await with each new season.</p>
+                </div>
+            </div>
+            
+            <!-- Feature Benefits -->
+            <div class="mt-20 text-center">
+                <a href="#sales" class="inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-2xl font-bold text-lg shadow-lg hover:shadow-primary-500/25 transform hover:-translate-y-1 transition-all duration-300 cursor-pointer">
+                    <i class="fas fa-rocket mr-3"></i>
+                    Experience All Features with Our Subscription Plans
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Find League Section -->
+    <section id="find-league" class="py-24 bg-gradient-to-br from-white to-gray-50 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 animate-on-scroll">
+                <div class="inline-flex items-center px-6 py-3 glass rounded-full text-sm font-semibold mb-6">
+                    <i class="fas fa-search mr-2 text-primary-500"></i>
+                    <span class="bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent">Find a Court</span>
+                </div>
+                <h2 class="text-5xl lg:text-6xl font-black text-gray-900 mb-6 leading-tight">
+                    Find your perfect 
+                    <span class="bg-gradient-to-r from-primary-500 via-primary-600 to-primary-700 bg-clip-text text-transparent">
+                        SquashLeague!
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed mb-12">
+                    Discover courts and leagues near you. Search by court name or country to find the perfect match for your squash experience.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Court Finder Filter -->
+                <div class="space-y-8 animate-on-scroll">
+                    <div class="bg-white rounded-3xl p-8 shadow-2xl neumorphism">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-6">Find a Court by:</h3>
+                        
+                        <!-- Search Options -->
+                        <div class="space-y-6">
+                            <!-- Court Name Search -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Squash Court Name</label>
+                                <div class="relative">
+                                    <input type="text" placeholder="Enter court name..." 
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300">
+                                    <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                </div>
+                            </div>
+                            
+                            <!-- Divider -->
+                            <div class="flex items-center my-6">
+                                <div class="flex-1 border-t border-gray-300"></div>
+                                <span class="px-4 text-gray-500 font-medium">or</span>
+                                <div class="flex-1 border-t border-gray-300"></div>
+                            </div>
+                            
+                            <!-- Country Selection -->
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-3">Country</label>
+                                <div class="relative">
+                                    <select class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-300 appearance-none bg-white">
+                                        <option value="">Select Country</option>
+                                        <option value="united-kingdom">United Kingdom</option>
+                                        <option value="united-states">United States</option>
+                                        <option value="canada">Canada</option>
+                                        <option value="australia">Australia</option>
+                                        <option value="germany">Germany</option>
+                                        <option value="france">France</option>
+                                        <option value="spain">Spain</option>
+                                        <option value="italy">Italy</option>
+                                        <option value="netherlands">Netherlands</option>
+                                        <option value="belgium">Belgium</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Search Button -->
+                        <button class="w-full mt-8 px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-primary-500/25 transform hover:-translate-y-1">
+                            <i class="fas fa-search mr-3"></i>
+                            Search Courts
+                        </button>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-white rounded-2xl neumorphism">
+                            <div class="text-2xl font-bold text-primary-600">150+</div>
+                            <div class="text-sm text-gray-600">Courts</div>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-2xl neumorphism">
+                            <div class="text-2xl font-bold text-primary-600">25+</div>
+                            <div class="text-sm text-gray-600">Countries</div>
+                        </div>
+                        <div class="text-center p-4 bg-white rounded-2xl neumorphism">
+                            <div class="text-2xl font-bold text-primary-600">500+</div>
+                            <div class="text-sm text-gray-600">Leagues</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map Section -->
+                <div class="relative animate-on-scroll">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-600 rounded-3xl transform rotate-3 animate-float"></div>
+                        <div class="relative bg-white rounded-3xl p-6 shadow-2xl">
+                            <h4 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                                <i class="fas fa-map-marked-alt text-primary-600 mr-3"></i>
+                                Court Locations
+                            </h4>
+                            
+                            <!-- Map Placeholder -->
+                            <div class="relative bg-gray-100 rounded-2xl h-80 overflow-hidden">
+                                <!-- Google Maps-like interface -->
+                                <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-green-100">
+                                    <!-- Map markers -->
+                                    <div class="absolute top-1/4 left-1/3 w-4 h-4 bg-red-500 rounded-full animate-pulse shadow-lg"></div>
+                                    <div class="absolute top-1/2 right-1/4 w-4 h-4 bg-red-500 rounded-full animate-pulse shadow-lg"></div>
+                                    <div class="absolute bottom-1/3 left-1/4 w-4 h-4 bg-red-500 rounded-full animate-pulse shadow-lg"></div>
+                                    
+                                    <!-- Map controls -->
+                                    <div class="absolute top-4 right-4 space-y-2">
+                                        <button class="w-8 h-8 bg-white rounded shadow-md flex items-center justify-center hover:bg-gray-50">
+                                            <i class="fas fa-plus text-gray-600"></i>
+                                        </button>
+                                        <button class="w-8 h-8 bg-white rounded shadow-md flex items-center justify-center hover:bg-gray-50">
+                                            <i class="fas fa-minus text-gray-600"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Location pin -->
+                                    <div class="absolute bottom-4 left-4 bg-white rounded-lg p-3 shadow-lg">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fas fa-map-pin text-red-500"></i>
+                                            <span class="text-sm font-medium">Your Location</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Map overlay text -->
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <div class="text-center text-gray-500">
+                                        <i class="fas fa-map text-4xl mb-2"></i>
+                                        <p class="text-sm">Interactive Map</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Recent Searches -->
+                            <div class="mt-6 space-y-3">
+                                <h5 class="font-semibold text-gray-700 text-sm">Recent Searches</h5>
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-map-marker-alt text-primary-600"></i>
+                                            <span class="text-sm font-medium">Glasgow Sports Center</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">2.3 km</span>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                                        <div class="flex items-center space-x-3">
+                                            <i class="fas fa-map-marker-alt text-primary-600"></i>
+                                            <span class="text-sm font-medium">Edinburgh Squash Club</span>
+                                        </div>
+                                        <span class="text-xs text-gray-500">5.1 km</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Section -->
+    <section id="sales" class="py-24 bg-gradient-to-br from-gray-900 to-black relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20 animate-on-scroll">
+                <div class="inline-flex items-center px-6 py-3 glass rounded-full text-sm font-semibold mb-6">
+                    <i class="fas fa-rocket mr-2 text-primary-500"></i>
+                    <span class="text-white">Subscription Plans</span>
+                </div>
+                <h2 class="text-5xl lg:text-6xl font-black text-white mb-6 leading-tight">
+                    Choose your 
+                    <span class="bg-gradient-to-r from-primary-400 via-primary-500 to-primary-600 bg-clip-text text-transparent">
+                        Subscription
+                    </span>
+                </h2>
+                <p class="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+                    Create unlimited leagues within your location. For multiple locations, you'll need additional licenses.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Monthly Plan -->
+                    <div class="animate-on-scroll dark-neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4">
+                        <div class="text-center mb-8">
+                            <h3 class="text-3xl font-bold text-white mb-4">Monthly</h3>
+                            <div class="text-6xl font-black text-primary-400 mb-2">€50</div>
+                            <p class="text-gray-400 text-lg">per month</p>
+                        </div>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Create unlimited leagues within your location</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Full league management tools</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Player registration and management</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Score tracking and statistics</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Season management</p>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-bold text-lg hover:from-primary-600 hover:to-primary-700 transition-all duration-300 shadow-lg hover:shadow-primary-500/25 transform hover:-translate-y-1">
+                            Purchase
+                        </button>
+                    </div>
+                    
+                    <!-- Annual Plan -->
+                    <div class="animate-on-scroll dark-neumorphism rounded-3xl p-8 hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-4 relative border-2 border-primary-500">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-primary-500 text-white px-6 py-2 rounded-full text-sm font-bold">Annual 2 months off!</span>
+                        </div>
+                        <div class="text-center mb-8">
+                            <h3 class="text-3xl font-bold text-white mb-4">Annual</h3>
+                            <div class="text-6xl font-black text-primary-400 mb-2">€500</div>
+                            <p class="text-gray-400 text-lg">per year</p>
+                            <p class="text-primary-400 text-sm font-semibold mt-2">Save €100 compared to monthly</p>
+                        </div>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Create unlimited leagues within your location</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Full league management tools</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Player registration and management</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Score tracking and statistics</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Season management</p>
+                            </div>
+                            <div class="flex items-start space-x-3">
+                                <i class="fas fa-check text-primary-400 text-xl mt-1"></i>
+                                <p class="text-gray-300">Priority support</p>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl font-bold text-lg hover:from-primary-600 hover:to-primary-700 transition-all duration-300 shadow-lg hover:shadow-primary-500/25 transform hover:-translate-y-1">
+                            Purchase
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Additional Info -->
+                <div class="mt-12 text-center">
+                    <div class="bg-gray-800/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-700">
+                        <div class="flex items-center justify-center mb-4">
+                            <i class="fas fa-info-circle text-primary-400 text-2xl mr-3"></i>
+                            <h3 class="text-xl font-bold text-white">Important Information</h3>
+                        </div>
+                        <div class="space-y-3 text-gray-300">
+                            <p>When purchasing a subscription, you can create as many leagues as you want, as long as they are within the same location.</p>
+                            <p>For multiple locations, you need to acquire another license.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-gradient-to-r from-primary-500 to-primary-700">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-4">Trusted by squash communities worldwide</h2>
+                <p class="text-xl text-primary-100">Join thousands of players who have transformed their squash experience</p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-white">
+                        <span class="counter" data-target="1000" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-primary-200">Active Players</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-white">
+                        <span class="counter" data-target="50" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-primary-200">Leagues</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-white">
+                        <span class="counter" data-target="100" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-primary-200">Seasons</div>
+                </div>
+                <div class="space-y-2">
+                    <div class="text-4xl font-bold text-white">
+                        <span class="counter" data-target="5000" data-suffix="+">0</span>
+                    </div>
+                    <div class="text-primary-200">Matches Played</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">What players are saying</h2>
+                <p class="text-xl text-gray-600">Real feedback from our squash community</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-primary-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"This platform has revolutionized how we manage our squash league. The score logging and division management features are incredible."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-primary-600"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">John Smith</div>
+                            <div class="text-gray-500 text-sm">League Organizer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-primary-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"The user interface is so intuitive. I can easily join leagues, track my scores, and see my progress over time."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-primary-600"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Sarah Johnson</div>
+                            <div class="text-gray-500 text-sm">Competitive Player</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <div class="flex text-primary-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Managing seasons and divisions has never been easier. This platform handles all the complex logistics so we can focus on playing."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-primary-600"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-gray-900">Mike Chen</div>
+                            <div class="text-gray-500 text-sm">Club Manager</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-900 to-gray-800">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-white mb-6">Ready to transform your squash experience?</h2>
+            <p class="text-xl text-gray-300 mb-10 max-w-3xl mx-auto">
+                Join thousands of players who have already discovered the easiest way to organize, compete, and excel in squash leagues.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="px-8 py-4 bg-primary-500 hover:bg-primary-600 text-white rounded-xl font-semibold text-lg transition-all shadow-lg hover:shadow-xl">
+                    Start Your Journey
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+                <button class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white border border-white/30 rounded-xl font-semibold text-lg transition-all backdrop-blur-sm">
+                    <i class="fas fa-calendar mr-2"></i>
+                    Schedule Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
+                <p class="text-xl text-gray-600">Get in touch with us for any questions or support.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div class="space-y-8">
+                        <!-- Our Address -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Address</h3>
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-primary-600"></i>
+                                </div>
+                                <div class="text-gray-600">
+                                    <p class="font-medium">COUNTRY HERE</p>
+                                    <p>300 Bath Street, Tay House</p>
+                                    <p>Glasgow G2 4JR</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Our Contacts -->
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-6">Our Contacts</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-envelope text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 mb-1">Email us</p>
+                                        <a href="mailto:johndoe@loremipsum.com" class="text-primary-600 hover:text-primary-700 font-medium">johndoe@loremipsum.com</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-phone text-primary-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600 mb-1">Call Us</p>
+                                        <a href="tel:11234567890" class="text-primary-600 hover:text-primary-700 font-medium">11234567890</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary-400 to-primary-600 rounded-2xl transform rotate-2"></div>
+                    <img src="contact-us.png" alt="Contact Us" class="relative rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3 group">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary-500/25 transition-all duration-300 group-hover:scale-110 overflow-hidden">
+                            <img src="icon-512x512.png" alt="Squash League" class="w-8 h-8 object-contain">
+                        </div>
+                        <span class="font-bold text-xl bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Squash League</span>
+                    </div>
+                    <p class="text-gray-400">Digitizing your squash experience with modern technology and seamless user experience.</p>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#sales" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#find-league" class="hover:text-white transition-colors">Find League</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#testimonials" class="hover:text-white transition-colors">Testimonials</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-primary-600 transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2025 Squash League. All rights reserved.</p>
+                <div class="flex space-x-6 text-sm text-gray-400 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modern JavaScript -->
+    <script>
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuButton.querySelector('i');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            
+            // Toggle icon between bars and X
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuIcon.className = 'fas fa-bars text-gray-600 text-xl';
+            } else {
+                mobileMenuIcon.className = 'fas fa-times text-gray-600 text-xl';
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fas fa-bars text-gray-600 text-xl';
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenuButton.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.className = 'fas fa-bars text-gray-600 text-xl';
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced scroll effect for navigation with glass morphism
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            const currentScrollY = window.scrollY;
+            
+            if (currentScrollY > 100) {
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+                nav.style.backdropFilter = 'blur(20px)';
+                nav.style.borderBottom = '1px solid rgba(255, 255, 255, 0.2)';
+            } else {
+                nav.style.background = 'rgba(255, 255, 255, 0.1)';
+                nav.style.backdropFilter = 'blur(10px)';
+                nav.style.borderBottom = 'none';
+            }
+
+            // Hide/show navigation on scroll
+            if (currentScrollY > lastScrollY && currentScrollY > 100) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            lastScrollY = currentScrollY;
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animate-on-scroll class
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for floating shapes
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.parallax');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add parallax class to floating shapes
+        document.querySelectorAll('.floating-shapes').forEach(el => {
+            el.classList.add('parallax');
+            el.dataset.speed = '0.3';
+        });
+
+
+        // Performance optimization: Throttle scroll events
+        function throttle(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Apply throttling to scroll events
+        const throttledScrollHandler = throttle(() => {
+            // Your scroll handling code here
+        }, 16); // ~60fps
+
+        // Loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '1';
+            document.body.style.transition = 'opacity 0.5s ease-in-out';
+        });
+
+        // Preload critical images
+        const criticalImages = [
+            'hero-banner-v2.png',
+            'join-leagues-v3.png',
+            'compete-with-other-players-v3.png'
+        ];
+
+        criticalImages.forEach(src => {
+            const img = new Image();
+            img.src = src;
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const suffix = counter.getAttribute('data-suffix') || '';
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current) + suffix;
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target + suffix;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target); // Only animate once
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Observe the stats section
+        const statsSection = document.querySelector('.py-20.bg-gradient-to-r.from-primary-500.to-primary-700');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
+
+</body>
+</html>
